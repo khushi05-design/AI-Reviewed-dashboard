@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Review Analytics Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f172a;
+    color: white;
+}
+
+/* Navbar */
+.navbar {
+    background: #020617;
+    padding: 18px 30px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #1e293b;
+}
+
+/* Layout */
+.container {
+    display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 230px;
+    background: #020617;
+    height: 100vh;
+    padding-top: 25px;
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px 25px;
+    color: #cbd5f5;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+    color: white;
+    padding-left: 35px;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.card {
+    background: linear-gradient(145deg, #1e293b, #020617);
+    padding: 25px;
+    border-radius: 14px;
+    width: 220px;
+    transition: 0.3s;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.5);
+    border: 1px solid #334155;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #cbd5f5;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Chart */
+canvas {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* AI Box */
+.ai-box {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+}
+
+.ai-box h2 {
+    margin-top: 0;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 30px;
+    border-collapse: collapse;
+    background: #1e293b;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: #020617;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+}
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    background: linear-gradient(90deg, #38bdf8, #6366f1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.card {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<span class="logo">AI Review Analytics</span>
+</div>
+
+<div class="container">
+
+    <div class="sidebar">
+    <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+    <a href="#"><i class="fa-solid fa-comments"></i> All Reviews</a>
+    <a href="#"><i class="fa-solid fa-brain"></i> AI Insights</a>
+    <a href="#"><i class="fa-solid fa-chart-pie"></i> Sentiment</a>
+    <a href="#"><i class="fa-solid fa-store"></i> Platforms</a>
+</div>
+
+    
+    <div class="main">
+
+        <h2>Overview</h2>
+
+       
+        <div class="cards">
+            <div class="card">
+                <h3>Total Reviews</h3>
+                <p class="counter" data-target="1250">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Positive Reviews</h3>
+                <p class="counter" data-target="820">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Negative Reviews</h3>
+               <p class="counter" data-target="210">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Average Rating</h3>
+                <p class="counter" data-target="4.2✨">0</p>
+            </div>
+        </div>
+
+        <h2>Sentiment Analysis</h2>
+
+<canvas id="reviewChart" width="400" height="150"></canvas>
+<div class="ai-box">
+    <h2>AI Insights</h2>
+
+    <p>Most customers love the product quality and design.</p>
+
+    <p>23% of negative reviews mention delivery delay.</p>
+
+    <p>Battery issue is mentioned in multiple 2-star reviews.</p>
+
+    <p>Customers are highly satisfied with packaging.</p>
+</div>
+        <h2>Recent Reviews</h2>
+
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Platform</th>
+                <th>Rating</th>
+                <th>Review</th>
+            </tr>
+
+            <tr>
+                <td>Rahul</td>
+                <td>Amazon</td>
+                <td>⭐⭐⭐⭐⭐</td>
+                <td>Amazing product quality</td>
+            </tr>
+
+            <tr>
+                <td>Simran</td>
+                <td>Flipkart</td>
+                <td>⭐⭐⭐</td>
+                <td>Good but delivery was slow</td>
+            </tr>
+
+            <tr>
+                <td>Aman</td>
+                <td>Website</td>
+                <td>⭐⭐</td>
+                <td>Packaging was damaged</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+<script>
+const ctx = document.getElementById('reviewChart');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Positive Reviews', 'Negative Reviews', 'Neutral Reviews'],
+        datasets: [{
+            label: 'Review Sentiment',
+            data: [820, 210, 220],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white"
+                }
+            }
+        },
+        scales: {
+            y: {
+                ticks: {
+                    color: "white"
+                }
+            },
+            x: {
+                ticks: {
+                    color: "white"
+                }
+            }
+        }
+    }
+});
+</script>
+<script>
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    counter.innerText = '0';
+
+    const updateCounter = () => {
+        const target = +counter.getAttribute('data-target');
+        const current = +counter.innerText;
+
+        const increment = target / 100;
+
+        if(current < target){
+            counter.innerText = Math.ceil(current + increment);
+            setTimeout(updateCounter, 20);
+        } else {
+            counter.innerText = target;
+        }
+    };
+
+    updateCounter();
+});
+</script>
+</body>
+</html>
